@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dokumentacja API E-Commerce</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.6; max-width: 800px; margin: auto; }
+        h1 { color: #333; }
+        .endpoint { background: #f4f4f4; padding: 10px; margin-bottom: 10px; border-left: 4px solid #007bff; }
+        .method { font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+    <h1>Chmurowe REST API dla e-commerce</h1>
+    <p>Projekt zaliczeniowy. Zbudowany z wykorzystaniem technologii Node.js oraz Express. Trwałe przechowywanie danych zrealizowano za pomocą pliku JSON.</p>
+    
+    <h3>Główne funkcjonalności (Zrealizowane wymogi na ocenę 5):</h3>
+    <ul>
+        <li>Architektura warstwowa (oddzielenie logiki biznesowej od kontrolerów).</li>
+        <li>Autoryzacja oparta na tokenach JWT.</li>
+        <li>Globalna obsługa błędów i walidacja danych (np. blokowanie ilości = 0).</li>
+        <li>Testy jednostkowe logiki biznesowej (z użyciem biblioteki Jest).</li>
+        <li>Bezpieczne przechowywanie sekretów w pliku środowiskowym .env.</li>
+    </ul>
+
+    <h3>Dostępne Endpointy API:</h3>
+    
+    <div class="endpoint">
+        <span class="method">POST</span> /login
+        <p>Logowanie użytkownika. Zwraca token JWT w przypadku podania poprawnych danych (admin / admin123).</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">GET</span> /products
+        <p>Pobiera listę wszystkich dostępnych produktów w sklepie (endpoint publiczny).</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">POST</span> /products
+        <p>Dodaje nowy produkt. <strong>Wymaga autoryzacji (token JWT w nagłówku).</strong></p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method">POST</span> /orders
+        <p>Składa zamówienie. Logika biznesowa automatycznie oblicza całkowitą kwotę na podstawie ceny produktu i podanej ilości.</p>
+    </div>
+
+    <br>
+    <p><em>Repozytorium kodu: https://github.com/fkkopec/chprojekt1filipkopec</em></p>
+</body>
+</html>
